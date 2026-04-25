@@ -1,0 +1,1648 @@
+1st
+are you capable of writing the code for esp now ?.... see i made a remote controller...with 2 joysticks...and 16 buttons...wired in a matrix...but the gemini failed to give me code for the robot we planned... and the remote was completely useless at the last moment.. and i had to use the web server... and at the time of race.. the wifi transmission lagged...was not real time... like mmaybe packet loss....and the robot went rogue... the arena damaged...got disqualified...it was embarassing... the gemini failed...coz all the robot was planned and ideated from scratched...and too many upgrades...and it maybe ran out of memory... and hallucinated...and started giving me shit...but iv'e got all the pinouts of robot.. then pinouts of remote... so would you be able to write the codes...for what button i want to allocate for what.. ? the remote and the robot.. ?coz it ain't just a simple robot.. will telll you everything in detail..
+
+2nd
+damn...you're spot on...what i expected, the board is 30 pin regular esp32 devkit v1, they the joysticks with vrx, vry, and sw... ( someone said they're ps2), the 16 button matrix is 4 * 4( i'll share the pinouts of joystick and buttons and 3 led's after you ask me ... this is just kinda overview info for your better understanding ), nah.. no displays yet ( do you think we should get a display... ? coz the controller ain't simple.. i've already spent around 600 on that controller... more 250 rs for 0.97 inch oled display do you think is worth it...? ( for now no displays.... or till next upgrade ) ( also how about vibration motors too in future on remote ? ( when i share the pinouts tell me if gpio's being left ? so we can use the transistor hookd to 1k resistor... to taht gpio.. and attach 2 vibration motors..same 30pin devkit v1 on the robot...i've used 2 jonson motors 300rpm...and the robot is tracked robot... ( rubber belts as tracks )... then motors arranged in crisscross manner.. mean one motor on top left..and one on bottom right...got it ?....should i give dimensions too ? well it's 30 cm length.. 20 cm width.. and ground clearance of 2.5 cm....( forgot the height )...driven by bts7960, 2 drivers.. 1 for each motor...other inbuilt systems include speaker output ( have connected a pam to pin 26 an 25 ( internal dac ...for future audios....and have extended 4 male and 4 female headers for external speaker attachment... ( which works like a charm )( that pam is also connected to one independent bluetooth module... which allows me to connect it to phone and stream anything...( i play sirens )... then iv'e got one button attached ( will share th pin later.. ) is a push switch.. nand iv'e added it thinking that when button pressed.. on robot.. the robot will switch from espnow remote mode to web server mode..mean it'll host hotspot... phone will connect...and then 192.168.4.1 in chrome..and we control the robot... plus added 2 led's on the robot...to show the mode.. like when remote mode.. then the till the remote connects...the led will keep blinkiing..and when connected.. constand light.. then for wifi mode...another led...then got headlights adn taillights attached to 2 gipos too independently.... thne iv'e extended some headers outside the robot...( on zero pcb.. ) for external attachments... ( will share those pins too )...then on the same pcb where headers extended....got those heavy duty screw tightened connectors where wire goes in....so i've got 2 grounds.. then 5v from buck converter.. and then 3.3v from esp32 out... well yeah.. iv'e use 20 amp bms, plus one buck converter for esp, pam and that external 5v points....yeah one more thing.. iv'e also added one usb port there.. connected to 5v...from buck.. then d+ and d- connected to 2 gpio....for any modular attachment.. ( usb port for lookng clean )....let me share the pic of the remote too.. then will share of robot...( tell me are you able to process this much big prompt...or i should reduce next time ?above attached image is remote...i like to keep the wires bakside messy..to show people the complexity of the build )
+
+3rd
+damn...you're spot on...what i expected, the board is 30 pin regular esp32 devkit v1, they the joysticks with vrx, vry, and sw... ( someone said they're ps2), the 16 button matrix is 4 * 4( i'll share the pinouts of joystick and buttons and 3 led's after you ask me ... this is just kinda overview info for your better understanding ), nah.. no displays yet ( do you think we should get a display... ? coz the controller ain't simple.. i've already spent around 600 on that controller... more 250 rs for 0.97 inch oled display do you think is worth it...? ( for now no displays.... or till next upgrade ) ( also how about vibration motors too in future on remote ? ( when i share the pinouts tell me if gpio's being left ? so we can use the transistor hookd to 1k resistor... to taht gpio.. and attach 2 vibration motors..same 30pin devkit v1 on the robot...i've used 2 jonson motors 300rpm...and the robot is tracked robot... ( rubber belts as tracks )... then motors arranged in crisscross manner.. mean one motor on top left..and one on bottom right...got it ?....should i give dimensions too ? well it's 30 cm length.. 20 cm width.. and ground clearance of 2.5 cm....( forgot the height )...driven by bts7960, 2 drivers.. 1 for each motor...other inbuilt systems include speaker output ( have connected a pam to pin 26 an 25 ( internal dac ...for future audios....and have extended 4 male and 4 female headers for external speaker attachment... ( which works like a charm )( that pam is also connected to one independent bluetooth module... which allows me to connect it to phone and stream anything...( i play sirens )... then iv'e got one button attached ( will share th pin later.. ) is a push switch.. nand iv'e added it thinking that when button pressed.. on robot.. the robot will switch from espnow remote mode to web server mode..mean it'll host hotspot... phone will connect...and then 192.168.4.1 in chrome..and we control the robot... plus added 2 led's on the robot...to show the mode.. like when remote mode.. then the till the remote connects...the led will keep blinkiing..and when connected.. constand light.. then for wifi mode...another led...then got headlights adn taillights attached to 2 gipos too independently.... thne iv'e extended some headers outside the robot...( on zero pcb.. ) for external attachments... ( will share those pins too )...then on the same pcb where headers extended....got those heavy duty screw tightened connectors where wire goes in....so i've got 2 grounds.. then 5v from buck converter.. and then 3.3v from esp32 out... well yeah.. iv'e use 20 amp bms, plus one buck converter for esp, pam and that external 5v points....yeah one more thing.. iv'e also added one usb port there.. connected to 5v...from buck.. then d+ and d- connected to 2 gpio....for any modular attachment.. ( usb port for lookng clean )....let me share the pic of the remote too.. then will share of robot...( tell me are you able to process this much big prompt...or i should reduce next time ?above attached image is remote...i like to keep the wires bakside messy..to show people the complexity of the build )
+
+4th
+okay... i'll share you the pinouts..then you ask me any details if missing... then i'd tell  you what conditions i want the remote to work.. like i've planned what should do what..for which gemini hallucinated.. =========================================================
+PROJECT ARCEE / UNIVERSAL ESP32 ROBOT PINOUT (STANDARD 1)
+=========================================================
+Author: Manav Ahire
+Date: March 2026
+Note: Common Ground (GND) must be shared across all components!
+=========================================================
+[1] POWER BLOCKS (Heavy Duty Screw Terminals)
+---------------------------------------------------------
+block 1
+Terminal 1: 12V  (Direct from BMS / 18650s)
+Terminal 2: GND  (Common Earth)
+block 2
+Terminal 1: 5V   (From Buck Converter)
+Terminal 2: 3.3V (From ESP32 or Step-down)
+Terminal 3: GND  (Common Earth)
+[2] THE BASE BUILD (Hardwired Core)
+---------------------------------------------------------
+Left Motor Driver (BTS7960):
+- RPWM (Forward): GPIO 32
+- LPWM (Reverse): GPIO 33
+Right Motor Driver (BTS7960):
+- RPWM (Forward): GPIO 27
+- LPWM (Reverse): GPIO 14
+Core Controls & Lighting:
+- Status LED 1 (espnow): GPIO 16
+- Status LED 2 (wifi web server):   GPIO 17
+- Headlights Trigger (NPN): GPIO 18
+- Taillights Trigger (NPN): GPIO 19
+- Mode Switch Button:       GPIO 13 (Input w/ Pullup)
+[3] FRONT EXPANSION (Audio / Voice)
+---------------------------------------------------------
+Exposed Female Headers at the front of the chassis.
+- Speaker Left Channel (DAC 1):  GPIO 25
+- Speaker Right Channel (DAC 2): GPIO 26
+*Note: Plug PAM8403 Amp directly here.*
+[4] REAR EXPANSION BAY (10-Pin Data Block)
+---------------------------------------------------------
+Exposed Female Headers at the back for attachments.
+(Arranged in a 5x2 grid or single line as needed)
+-- I2C Communication (For OLEDs, Gyros, etc.) --
+- SDA: GPIO 21
+- SCL: GPIO 22
+-- General Output/PWM (For Servos, Arms, Lights) --
+- IO C: GPIO 23 ( have attached a chocolate box attachment.... a servo motor...box closed at 10 degrees.... box open at 170 degrees )
+- IO D: GPIO 15 (Note: Boot strapping pin, keep floating at startup)
+-- USB PORT ( D+, D-... have forgotton which one is which.. but don't need now.. will found out later ) 
+- IO A: GPIO 4
+- IO B: GPIO 5
+-- Input Only (For IR, Ultrasonics, Analog Sensors) --
+- IN W: GPIO 34
+- IN X: GPIO 35
+- IN Y: GPIO 36 (VP)
+- IN Z: GPIO 39 (VN)
+=========================================================
+END OF CONFIGURATION
+=========================================================
+
+i've shared both the prompts...one wirtten by me..and one cleaned by ai.. you prefer whichever you understand..or both...for even better understanding 
+-- ARCEE's TRUE MAC ADDRESS ---  ( robot ) 
+30:76:F5:F3:91:68
+the pin 23 is where the chocolate box's servo connects.. 10 degree is lid open.. 170 degree is lid close 
+oii...now let's plan the remote.. see i've got 2 joysticks, so joysticks gonna have 3 modes...the joystick switch when pressed... then first mode will be left controlls the forward and reverse....and fullly touched to top = full throttle... front.. like speed sensitive... and the left joysitck will control the left and right direction.. like steering... or shoudl i make them vice versa ? what do you think ? then the second mode...it'll be individula motor control..and joysticks will sense only in x direction... and if i move left joystick... the left motor moves.. then if i move right joystick...  the right moter moves respectively...forward and reverse...and on third button press.. the single joystick mode will activate...that means single joystick will control the left right forward reverse etc.... ( speed sensitive.. ) then their will be on indicator led.. that would blink once when first mode..and 3 times for third.. now tell me is it possible to attach 2 joysticks to the esp32 ? iv'e got 30 pin one...devkit v1....now after joysticks how many pins are being left?... i need to add one more led and atleaset 4 * 4 grid of buttons... like will be matrix type wired...coz i ain't getting enough buttons.. few buttons will program now.. and few buttons when i add the other attachments to arcee...and after the 4* 4 grid... tell me how many pins are left ? or no pins ?....also how many led's can we attach... was hoping for 3...but yeah.. 2 is fine...
+
+also any questions you want to ask ?
+"""but we gotta add code for esp now too... like when the pin 13 wired push button pressed..it'll shift from espnow to webserver..esp now will be the primary...
+
+
+
+remote pin configuration>> A → (27,19)
+
+B → (5,19)
+
+C → (14,19)
+
+D → (27,18)
+
+E → (13,19)
+
+F → (13,18)
+
+G → (14,18)
+
+H → (5,8)
+
+I → (13,21)
+
+J → (14,21)
+
+K → (5,21)
+
+L → (27,21)
+
+M → (5,4)
+
+N → (27,4)
+
+O → (13,4)
+
+P → (14,4)
+
+================= ARCEE REMOTE CONTROL SPEC =================
+
+
+
+================= ANALOG CALIBRATION (FIXED VALUES) =================
+
+
+
+Left Stick X  → Center: 1861 | Min: 0 | Max: 4095
+
+Left Stick Y  → Center: 1918 | Min: 0 | Max: 4095
+
+Right Stick X → Center: 1905 | Min: 0 | Max: 4095
+
+Right Stick Y → Center: 1897 | Min: 0 | Max: 4095
+
+
+
+- Apply deadzone (~±120 around center)
+
+- Map displacement → proportional speed
+
+
+
+=============================================================
+
+
+
+================= BUTTON MATRIX MAPPING =================
+
+
+
+A → (27,19)
+
+B → (5,19)
+
+C → (14,19)
+
+D → (27,18)
+
+E → (13,19)
+
+F → (13,18)
+
+G → (14,18)
+
+H → (5,8)
+
+I → (13,21)
+
+J → (14,21)
+
+K → (5,21)
+
+L → (27,21)
+
+M → (5,4)
+
+N → (27,4)
+
+O → (13,4)
+
+P → (14,4)
+
+
+
+(All buttons confirmed functional)
+
+
+
+=============================================================
+
+
+
+================= SPEED CONTROL =================
+
+
+
+Default Speed: 40%
+
+
+
+A → Speed -20%
+
+P → Speed +20%
+
+
+
+Levels:
+
+1 → 20%
+
+2 → 40% (default)
+
+3 → 60%
+
+4 → 80%
+
+5 → 100%
+
+
+
+Rules:
+
+- Clamp between 20% and 100%
+
+- From 80% → 100% requires two presses
+
+
+
+Blue LED Feedback:
+
+- Blink count = speed level
+
+- Fast blinking within ~1 second
+
+
+
+=============================================================
+
+
+
+================= JOYSTICK MODES (3 MODES) =================
+
+
+
+Trigger:
+
+- Right Joystick Button (cycle modes)
+
+
+
+Red LED:
+
+- Mode 1 → 1 blink
+
+- Mode 2 → 2 blinks
+
+- Mode 3 → 3 blinks
+
+
+
+-------------------------------------------------------------
+
+
+
+MODE 1: STANDARD RC
+
+
+
+- Right Stick Y → Forward / Reverse
+
+- Left Stick X → Steering
+
+
+
+Hybrid Behavior:
+
+- Joystick + buttons can work together
+
+- Example:
+
+  - Forward via joystick + steer via buttons
+
+  - Turn via joystick + move via buttons
+
+
+
+-------------------------------------------------------------
+
+
+
+MODE 2: TANK CONTROL
+
+
+
+- Left Stick X → Left motor (forward/reverse)
+
+- Right Stick X → Right motor (forward/reverse)
+
+- Y axis ignored
+
+
+
+-------------------------------------------------------------
+
+
+
+MODE 3: SINGLE STICK
+
+
+
+- Right Stick handles all movement
+
+- Left stick ignored
+
+
+
+=============================================================
+
+
+
+================= BUTTON CONTROLS =================
+
+
+
+LEFT SIDE:
+
+B → Forward
+
+E → Reverse
+
+C → Left
+
+D → Right
+
+
+
+RIGHT SIDE:
+
+M → Forward
+
+O → Reverse
+
+L → Left
+
+N → Right
+
+
+
+=============================================================
+
+
+
+================= BUTTON MODES (2 MODES) =================
+
+
+
+Trigger:
+
+- Left Joystick Button (toggle)
+
+
+
+Red LED:
+
+- Mode 1 → 1 blink / steady
+
+- Mode 2 → 2 blinks
+
+
+
+-------------------------------------------------------------
+
+
+
+MODE 1: UNIFIED SAFE MODE
+
+
+
+- Both sides active
+
+
+
+Conflict Handling:
+
+1. First pressed input gets priority
+
+
+
+2. Lock Logic:
+
+   - If ANY forward pressed → disable ALL reverse
+
+   - If ANY reverse pressed → disable ALL forward
+
+
+
+3. Lock released only after button release
+
+
+
+Purpose:
+
+- Prevent motor conflicts
+
+- Protect driver (BTS)
+
+
+
+-------------------------------------------------------------
+
+
+
+MODE 2: INDEPENDENT MOTOR MODE
+
+
+
+- Left buttons → Left motor
+
+- Right buttons → Right motor
+
+
+
+Forward/Reverse:
+
+- Independent per side
+
+
+
+Left/Right buttons:
+
+- Only active when no forward/reverse pressed
+
+
+
+Behavior:
+
+- Left/Right = zero turn
+
+
+
+=============================================================
+
+
+
+================= LIGHTING =================
+
+
+
+F → Toggle Headlights
+
+K → Toggle Taillights
+
+
+
+=============================================================
+
+
+
+================= POLICE LIGHT EFFECT =================
+
+
+
+H → Toggle ON/OFF
+
+
+
+Pattern Loop:
+
+:in one second.. 
+
+  Headlights blink 3 times (fast)
+
+  Taillights blink 3 times (fast)
+
+
+
+Repeat continuously
+
+
+
+=============================================================
+
+
+
+
+
+================= FAILSAFES =================
+
+
+
+- Stop motors on signal loss
+
+- Apply joystick deadzone
+
+- Clamp speed to selected level
+
+- Debounce all buttons
+
+- Smooth PWM transitions
+
+- Prevent conflicting inputs via lock system"""
+
+5th
+well i don't knwo which is row and which is column...it's hella difficult..well  gemini said about using some pullup or something... gave me a werid example... all the other points go in defence.. the for a split second ( somthing like millisecond / microsecond )one pin sends minimal current.. others are with shields.. and if that shield is hit.. they yell that im hit..and then they hug...and become friends and send a friendship message....this kinda shit my gemini feeds me...now it's fucking difficult for me to figure out which is which.. you've got any way ?  well in red or blue led... if speed increased.. blink one led based on the speed... like if plus speed button is pressed... speed increase by 20 % and total 5 speeds.. and for 40% speed... the led will blink twice on button press...then for 20 % just onve..and for 5th speed( 100 % ) led stays on.. like max..again.. the chocolate box.. 10 degree is close.. and 170 is open...can you explain in detail what you've understood in 3 modes of joysticks and 2 modes of button sterring ? ( yeah joystick and button should be independent....alright...but both should work together too? can you do that.. like let's say if i press on dpad... move forward button...then i can steer with joystick.. ? .one important thing....eliminate teh siren and honk for now.. no sirens no honking.. keep those buttons empty...just keep the effects ( led effects ) can't the matrix be without the row and column shit ?.. 🥹🥹 oii.. in the above image.... the matrix pins.... there are two pins missing on esp..and so switched with other tow pins.. alright.. ? d5 and d4 ? yeah the 16 and 17 is missing.... i can't tell what are rows and what are columns...can't you figure out with the style i shared you'? the style was calculated on the basis of serial monitor output... like firt must be x and second must be y ? if you don't find any application for any led.. just recommend me one ....and add it ... leave those buttons empty.. gonna use then whne  added any external attachments....add any button for chocolate box...the button should only trigger the siren led's not sound...well.. the ui was alright but do you think it's heavy ? if yes.. then scale it down.. plus don't do that shitty black blue purple aiish theme...keep it something minimalist.. white maybe.... and aesthetic...nothing about vibration motors now...
+
+
+6th
+can you wite a code to figure out the matrix layout..? i'll paste the serial monitor output.. here.. ? liek take every possible input pin which can be used for matrix? or i' egot the gemini's codei'll share you and see if you can modify it to your needs ? // --- THE BLIND MATRIX SCANNER (V2) ---
+// Yer updated 8 matrix wires
+int matrixPins[] = {13, 14, 27, 5, 4, 18, 19, 21};
+int numPins = 8;
+void setup() {
+  Serial.begin(115200);
+  Serial.println("Matrix Scanner Ready.");
+  Serial.println("Press a button on yer 4x4 pad...");
+  
+  // Set all to pull-up so they read HIGH by default
+  for(int i = 0; i < numPins; i++) {
+    pinMode(matrixPins[i], INPUT_PULLUP);
+  }
+}
+void loop() {
+  // Pick one pin to pull LOW (act as the sender)
+  for(int i = 0; i < numPins; i++) {
+    pinMode(matrixPins[i], OUTPUT);
+    digitalWrite(matrixPins[i], LOW);
+    
+    // Check all OTHER pins to see if they got pulled LOW by the button press
+    for(int j = i + 1; j < numPins; j++) {
+      if(digitalRead(matrixPins[j]) == LOW) {
+        Serial.print("MATCH FOUND! Button connects PIN ");
+        Serial.print(matrixPins[i]);
+        Serial.print(" and PIN ");
+        Serial.println(matrixPins[j]);
+        
+        delay(400); // Anti-spam delay so tha can read the screen
+      }
+    }
+    
+    // Reset the sender pin back to normal
+    pinMode(matrixPins[i], INPUT_PULLUP);
+  }
+}
+
+7th
+i lost the paper where a/ b c d mapping was written.. so can't you use the previous pins to get the abcd..and i just giv eyou the pairs now ?
+
+8th
+```
+BUTTON #1  →  PIN 27 + PIN 19
+
+```
+
+
+```
+BUTTON #2  →  PIN 5 + PIN 19
+
+```
+
+
+```
+BUTTON #3  →  PIN 14 + PIN 19
+
+```
+
+
+```
+BUTTON #4  →  PIN 13 + PIN 19
+
+```
+
+
+```
+BUTTON #5  →  PIN 18 + PIN 27
+
+```
+
+
+```
+BUTTON #6  →  PIN 18 + PIN 13
+
+```
+
+
+```
+BUTTON #7  →  PIN 18 + PIN 14
+
+```
+
+
+```
+BUTTON #8  →  PIN 14 + PIN 21
+
+```
+
+
+```
+BUTTON #9  →  PIN 5 + PIN 21
+
+```
+
+
+```
+BUTTON #10  →  PIN 5 + PIN 18
+
+```
+
+
+```
+BUTTON #11  →  PIN 21 + PIN 13
+
+```
+
+
+```
+BUTTON #12  →  PIN 21 + PIN 27
+
+```
+
+
+```
+BUTTON #13  →  PIN 13 + PIN 4
+
+```
+
+
+```
+BUTTON #14  →  PIN 5 + PIN 4
+
+```
+
+
+```
+BUTTON #15  →  PIN 4 + PIN 27
+
+```
+
+
+```
+BUTTON #16  →  PIN 4 + PIN 14
+```
+claude's output >> A→(27,19)  B→(5,19)   C→(14,19)  D→(27,18)
+E→(13,19)  F→(13,18)  G→(14,18)  H→(5,8)
+I→(13,21)  J→(14,21)  K→(5,21)   L→(27,21)
+M→(5,4)    N→(27,4)   O→(13,4)   P→(14,4)
+
+#1  PIN 27+19  →  A ✓
+#2  PIN 5+19   →  B ✓
+#3  PIN 14+19  →  C ✓
+#4  PIN 13+19  →  E ✓  (D was 27+18, not 13+19)
+#5  PIN 18+27  →  D ✓  (same pair, order flipped — scanner found it reversed)
+#6  PIN 18+13  →  F ✓
+#7  PIN 18+14  →  G ✓
+#8  PIN 14+21  →  J ✓
+#9  PIN 5+21   →  K ✓
+#10 PIN 5+18   →  H ✗  (spec says H→5,8 but you got 5+18... GPIO 8 not in array)
+#11 PIN 21+13  →  I ✓
+#12 PIN 21+27  →  L ✓
+#13 PIN 13+4   →  O ✓
+#14 PIN 5+4    →  M ✓
+#15 PIN 4+27   →  N ✓
+#16 PIN 4+14   →  P ✓
+ROWS:    13, 14, 27, 5
+COLS:    19, 18, 21, 4
+A=(27,19)  B=(5,19)   C=(14,19)  E=(13,19)
+D=(27,18)  F=(13,18)  G=(14,18)  H=(5,18)
+L=(27,21)  J=(14,21)  K=(5,21)   I=(13,21)
+N=(27,4)   P=(14,4)   M=(5,4)    O=(13,4)
+COL:19  COL:18  COL:21  COL:4
+ROW:27 [  A  ] [  D  ] [  L  ] [  N  ]
+ROW:14 [  C  ] [  G  ] [  J  ] [  P  ]
+ROW:5  [  B  ] [  H  ] [  K  ] [  M  ]
+ROW:13 [  E  ] [  F  ] [  I  ] [  O  ]
+
+MOVEMENT (Button Mode 1 - Unified):
+B/E/C/D = left side forward/reverse/left/right
+M/O/L/N = right side forward/reverse/left/right
+
+SPEED:
+A = speed down (-20%)
+P = speed up (+20%)
+
+LIGHTS:
+F = headlights toggle
+K = taillights toggle
+H = police LED effect (no sound)
+
+CHOCOLATE BOX:
+I'll assign I = toggle servo (10°=closed, 170°=open)
+
+EMPTY (future use):
+G, J — placeholder only
+
+ROBOT MAC: 30:76:F5:F3:91:68
+MODE SWITCH on robot: GPIO 13
+
+my prompt x ( forgot count )
+oii..the 18 27 button.. it's giving 18 27 one time.. and 27 18 othe rtime... when i keep pressing teh button..
+
+x+1 prompt 
+chocolate box is i ?
+
+claude's out put >> A = speed down      P = speed up
+B = left fwd        E = left rev
+C = left turn       D = right turn  
+M = right fwd       O = right rev
+L = left turn(R)    N = right turn(R)
+F = headlights      K = taillights
+H = police LEDs     I = chocolate box
+G = empty           J = empty
+
+x+2
+oii..yaar it aint' working.. like on the robot..no status led blink....just teh esp showing the power on light... was the code too heavy ?....tried pressing teh mode switch.. no reaction.... also on joystick... i said.... left side will swtitch between the joystick modes..and right side will switch between the button modes..? or opposite i gues..but in serial monitor.. single joystick was switching between all.. same opposite side
+
+claude's output >> // ============================================================
+//  ARCEE REMOTE TRANSMITTER — ESP-NOW
+//  Board: ESP32 DevKit V1 (30-pin)
+//  Author: Manav Ahire
+// ============================================================
+
+#include <esp_now.h>
+#include <WiFi.h>
+
+// ─── ROBOT MAC ADDRESS ───────────────────────────────────────
+uint8_t robotMAC[] = {0x30, 0x76, 0xF5, 0xF3, 0x91, 0x68};
+
+// ─── JOYSTICK PINS ───────────────────────────────────────────
+#define LX_PIN   32
+#define LY_PIN   33
+#define LSW_PIN  25   // Left click  → cycle JOYSTICK mode
+#define RX_PIN   34
+#define RY_PIN   35
+#define RSW_PIN  26   // Right click → toggle BUTTON mode
+
+// ─── LED PINS ────────────────────────────────────────────────
+#define LED_RED    22   // joystick mode indicator
+#define LED_GREEN  23   // button mode indicator
+#define LED_BLUE    4   // speed level indicator
+
+// ─── MATRIX PINS ─────────────────────────────────────────────
+#define NUM_ROWS 4
+#define NUM_COLS 4
+int rowPins[NUM_ROWS] = {27, 14,  5, 13};
+int colPins[NUM_COLS] = {19, 18, 21,  4};
+
+// ─── BUTTON LAYOUT ───────────────────────────────────────────
+//         COL0(19) COL1(18) COL2(21) COL3(4)
+// ROW0(27)   A        D        L        N
+// ROW1(14)   C        G        J        P
+// ROW2(5)    B        H        K        M
+// ROW3(13)   E        F        I        O
+
+// ─── JOYSTICK CALIBRATION ────────────────────────────────────
+#define LX_CENTER  1861
+#define LY_CENTER  1918
+#define RX_CENTER  1905
+#define RY_CENTER  1897
+#define DEADZONE    120
+
+// ─── DATA PACKET ─────────────────────────────────────────────
+typedef struct {
+  int8_t  leftMotor;
+  int8_t  rightMotor;
+  bool    headlights;
+  bool    taillights;
+  bool    policeMode;
+  bool    boxOpen;
+  uint8_t speedLevel;
+} ArceePacket;
+
+ArceePacket pkt;
+
+// ─── STATE ───────────────────────────────────────────────────
+uint8_t joyMode    = 1;
+uint8_t btnMode    = 1;
+uint8_t speedLevel = 2;
+
+bool headOn   = false;
+bool tailOn   = false;
+bool policeOn = false;
+bool boxOpen  = false;
+
+bool btnCurrent [4][4];
+bool btnPrev    [4][4];
+bool btnPrevState[4][4];
+unsigned long btnDebounce[4][4];
+#define DEBOUNCE_MS 50
+
+unsigned long lswLastPress = 0;
+unsigned long rswLastPress = 0;
+bool lswWasPressed = false;
+bool rswWasPressed = false;
+#define SW_DEBOUNCE 300
+
+bool fwdLocked = false;
+bool revLocked = false;
+
+// ─── LED BLINK ───────────────────────────────────────────────
+void blinkLED(int pin, int times, int onMs = 120, int offMs = 100) {
+  for (int i = 0; i < times; i++) {
+    digitalWrite(pin, HIGH);
+    delay(onMs);
+    digitalWrite(pin, LOW);
+    if (i < times - 1) delay(offMs);
+  }
+}
+
+void showSpeedFeedback() {
+  if (speedLevel == 5) {
+    digitalWrite(LED_BLUE, HIGH);
+    delay(600);
+    digitalWrite(LED_BLUE, LOW);
+  } else {
+    blinkLED(LED_BLUE, speedLevel, 100, 80);
+  }
+}
+
+void showJoyModeFeedback()  { blinkLED(LED_RED,   joyMode, 120, 100); }
+void showBtnModeFeedback()  { blinkLED(LED_GREEN, btnMode, 120, 100); }
+
+// ─── AXIS MAP ────────────────────────────────────────────────
+int mapAxis(int raw, int center) {
+  int disp = raw - center;
+  if (abs(disp) < DEADZONE) return 0;
+  if (disp > 0)
+    return map(disp, DEADZONE, 4095 - center, 1, 100);
+  else
+    return map(disp, -DEADZONE, -center, -1, -100);
+}
+
+// ─── MATRIX SCAN ─────────────────────────────────────────────
+void scanMatrix() {
+  for (int r = 0; r < NUM_ROWS; r++) {
+    pinMode(rowPins[r], OUTPUT);
+    digitalWrite(rowPins[r], LOW);
+    delayMicroseconds(10);
+
+    for (int c = 0; c < NUM_COLS; c++) {
+      bool pressed = (digitalRead(colPins[c]) == LOW);
+      unsigned long now = millis();
+      if (pressed != btnPrev[r][c]) {
+        if (now - btnDebounce[r][c] > DEBOUNCE_MS) {
+          btnCurrent[r][c] = pressed;
+          btnDebounce[r][c] = now;
+        }
+      }
+      btnPrev[r][c] = pressed;
+    }
+
+    pinMode(rowPins[r], INPUT_PULLUP);
+  }
+}
+
+// ─── BUTTON ACCESSORS ────────────────────────────────────────
+#define BTN_A  btnCurrent[0][0]
+#define BTN_D  btnCurrent[0][1]
+#define BTN_L  btnCurrent[0][2]
+#define BTN_N  btnCurrent[0][3]
+#define BTN_C  btnCurrent[1][0]
+#define BTN_G  btnCurrent[1][1]
+#define BTN_J  btnCurrent[1][2]
+#define BTN_P  btnCurrent[1][3]
+#define BTN_B  btnCurrent[2][0]
+#define BTN_H  btnCurrent[2][1]
+#define BTN_K  btnCurrent[2][2]
+#define BTN_M  btnCurrent[2][3]
+#define BTN_E  btnCurrent[3][0]
+#define BTN_F  btnCurrent[3][1]
+#define BTN_I  btnCurrent[3][2]
+#define BTN_O  btnCurrent[3][3]
+
+bool justPressed(int r, int c) {
+  return btnCurrent[r][c] && !btnPrevState[r][c];
+}
+
+// ─── SEND ────────────────────────────────────────────────────
+void sendPacket() {
+  esp_now_send(robotMAC, (uint8_t*)&pkt, sizeof(pkt));
+}
+
+// ─── SETUP ───────────────────────────────────────────────────
+void setup() {
+  Serial.begin(115200);
+  delay(1000);
+
+  pinMode(LED_RED,   OUTPUT);
+  pinMode(LED_GREEN, OUTPUT);
+  pinMode(LED_BLUE,  OUTPUT);
+  digitalWrite(LED_RED,   LOW);
+  digitalWrite(LED_GREEN, LOW);
+  digitalWrite(LED_BLUE,  LOW);
+
+  // startup — all 3 flash so you know it booted
+  digitalWrite(LED_RED,   HIGH);
+  digitalWrite(LED_GREEN, HIGH);
+  digitalWrite(LED_BLUE,  HIGH);
+  delay(400);
+  digitalWrite(LED_RED,   LOW);
+  digitalWrite(LED_GREEN, LOW);
+  digitalWrite(LED_BLUE,  LOW);
+  delay(200);
+
+  pinMode(LSW_PIN, INPUT_PULLUP);
+  pinMode(RSW_PIN, INPUT_PULLUP);
+
+  for (int c = 0; c < NUM_COLS; c++) pinMode(colPins[c], INPUT_PULLUP);
+  for (int r = 0; r < NUM_ROWS; r++) pinMode(rowPins[r], INPUT_PULLUP);
+
+  memset(btnCurrent,   false, sizeof(btnCurrent));
+  memset(btnPrev,      false, sizeof(btnPrev));
+  memset(btnPrevState, false, sizeof(btnPrevState));
+  memset(btnDebounce,  0,     sizeof(btnDebounce));
+
+  WiFi.mode(WIFI_STA);
+
+  if (esp_now_init() != ESP_OK) {
+    Serial.println("ESP-NOW init FAILED");
+    while (true) { blinkLED(LED_RED, 1, 50, 50); }
+  }
+
+  esp_now_peer_info_t peer = {};
+  memcpy(peer.peer_addr, robotMAC, 6);
+  peer.channel = 0;
+  peer.encrypt = false;
+  esp_now_add_peer(&peer);
+
+  Serial.println("ARCEE Remote Online.");
+
+  delay(200);
+  showJoyModeFeedback();
+  delay(300);
+  showBtnModeFeedback();
+  delay(300);
+  showSpeedFeedback();
+}
+
+// ─── LOOP ────────────────────────────────────────────────────
+void loop() {
+  memcpy(btnPrevState, btnCurrent, sizeof(btnCurrent));
+  scanMatrix();
+
+  unsigned long now = millis();
+
+  // ── LEFT STICK CLICK → cycle JOYSTICK mode ───────────────
+  bool lswNow = (digitalRead(LSW_PIN) == LOW);
+  if (lswNow && !lswWasPressed && now - lswLastPress > SW_DEBOUNCE) {
+    lswLastPress = now;
+    joyMode++;
+    if (joyMode > 3) joyMode = 1;
+    Serial.print("Joystick Mode: "); Serial.println(joyMode);
+    showJoyModeFeedback();
+  }
+  lswWasPressed = lswNow;
+
+  // ── RIGHT STICK CLICK → toggle BUTTON mode ───────────────
+  bool rswNow = (digitalRead(RSW_PIN) == LOW);
+  if (rswNow && !rswWasPressed && now - rswLastPress > SW_DEBOUNCE) {
+    rswLastPress = now;
+    btnMode = (btnMode == 1) ? 2 : 1;
+    Serial.print("Button Mode: "); Serial.println(btnMode);
+    showBtnModeFeedback();
+  }
+  rswWasPressed = rswNow;
+
+  // ── SPEED ────────────────────────────────────────────────
+  if (justPressed(0, 0)) {   // A = speed down
+    if (speedLevel > 1) { speedLevel--; showSpeedFeedback(); }
+  }
+  if (justPressed(1, 3)) {   // P = speed up
+    if (speedLevel < 5) { speedLevel++; showSpeedFeedback(); }
+  }
+
+  // ── LIGHTS ───────────────────────────────────────────────
+  if (justPressed(3, 1)) { headOn   = !headOn;   }  // F
+  if (justPressed(2, 2)) { tailOn   = !tailOn;   }  // K
+  if (justPressed(2, 1)) { policeOn = !policeOn; }  // H
+  if (justPressed(3, 2)) { boxOpen  = !boxOpen;  }  // I
+
+  // ── READ JOYSTICKS ───────────────────────────────────────
+  int lx = mapAxis(analogRead(LX_PIN), LX_CENTER);
+  int ly = mapAxis(analogRead(LY_PIN), LY_CENTER);
+  int rx = mapAxis(analogRead(RX_PIN), RX_CENTER);
+  int ry = mapAxis(analogRead(RY_PIN), RY_CENTER);
+
+  // ── JOYSTICK MOTOR CONTRIBUTION ──────────────────────────
+  int joyLeft = 0, joyRight = 0;
+
+  if (joyMode == 1) {
+    // RC: LY = throttle, LX = steer
+    joyLeft  = constrain(ly - lx, -100, 100);
+    joyRight = constrain(ly + lx, -100, 100);
+  }
+  else if (joyMode == 2) {
+    // Tank: LX = left motor, RX = right motor
+    joyLeft  = lx;
+    joyRight = rx;
+  }
+  else {
+    // Single stick: RY = throttle, RX = steer
+    joyLeft  = constrain(ry - rx, -100, 100);
+    joyRight = constrain(ry + rx, -100, 100);
+  }
+
+  // ── BUTTON MOTOR CONTRIBUTION ────────────────────────────
+  int btnLeft = 0, btnRight = 0;
+
+  if (btnMode == 1) {
+    // UNIFIED SAFE MODE
+    bool anyFwd = BTN_B || BTN_M;
+    bool anyRev = BTN_E || BTN_O;
+    bool anyL   = BTN_C;
+    bool anyR   = BTN_D || BTN_L || BTN_N;
+
+    if (anyFwd && !revLocked) { fwdLocked = true;  revLocked = false; }
+    if (anyRev && !fwdLocked) { revLocked = true;  fwdLocked = false; }
+    if (!anyFwd && !anyRev)   { fwdLocked = false; revLocked = false; }
+
+    int base = 0;
+    if (fwdLocked) base =  100;
+    if (revLocked) base = -100;
+
+    if      (anyL && !anyR) { btnLeft = base - 100; btnRight = base + 100; }
+    else if (anyR && !anyL) { btnLeft = base + 100; btnRight = base - 100; }
+    else                    { btnLeft = base;        btnRight = base;       }
+  }
+  else {
+    // INDEPENDENT MODE
+    if      (BTN_B)                    btnLeft =  100;
+    else if (BTN_E)                    btnLeft = -100;
+    else if (BTN_C && !BTN_B && !BTN_E) btnLeft = -100;
+
+    if      (BTN_M)                    btnRight =  100;
+    else if (BTN_O)                    btnRight = -100;
+    else if (BTN_N && !BTN_M && !BTN_O) btnRight = -100;
+  }
+
+  // ── BLEND + SPEED ────────────────────────────────────────
+  int finalLeft  = constrain(joyLeft  + btnLeft,  -100, 100);
+  int finalRight = constrain(joyRight + btnRight, -100, 100);
+
+  int speedPct = speedLevel * 20;
+  finalLeft  = (finalLeft  * speedPct) / 100;
+  finalRight = (finalRight * speedPct) / 100;
+
+  // ── PACK AND SEND ────────────────────────────────────────
+  pkt.leftMotor  = (int8_t)finalLeft;
+  pkt.rightMotor = (int8_t)finalRight;
+  pkt.headlights = headOn;
+  pkt.taillights = tailOn;
+  pkt.policeMode = policeOn;
+  pkt.boxOpen    = boxOpen;
+  pkt.speedLevel = speedLevel;
+
+  sendPacket();
+  delay(20);
+}
+
+robot>
+// ============================================================
+//  ARCEE ROBOT RECEIVER — ESP-NOW + WebServer fallback
+//  Board: ESP32 DevKit V1 (30-pin)
+//  Author: Manav Ahire
+// ============================================================
+
+#include <esp_now.h>
+#include <WiFi.h>
+#include <WebServer.h>
+#include <ESP32Servo.h>
+
+// ─── MOTORS (BTS7960) ────────────────────────────────────────
+#define L_FWD  32
+#define L_REV  33
+#define R_FWD  27
+#define R_REV  14
+
+// ─── LIGHTS ──────────────────────────────────────────────────
+#define HEADLIGHTS  18
+#define TAILLIGHTS  19
+
+// ─── STATUS LEDs ─────────────────────────────────────────────
+#define LED_ESPNOW  16
+#define LED_WIFI    17
+
+// ─── MODE BUTTON ─────────────────────────────────────────────
+#define MODE_BTN    13
+
+// ─── SERVO ───────────────────────────────────────────────────
+#define SERVO_PIN   23
+#define BOX_CLOSED  10
+#define BOX_OPEN    170
+Servo boxServo;
+
+// ─── WIFI ────────────────────────────────────────────────────
+const char* AP_SSID = "ARCEE";
+const char* AP_PASS = "transform";
+WebServer webServer(80);
+
+// ─── PACKET ──────────────────────────────────────────────────
+typedef struct {
+  int8_t  leftMotor;
+  int8_t  rightMotor;
+  bool    headlights;
+  bool    taillights;
+  bool    policeMode;
+  bool    boxOpen;
+  uint8_t speedLevel;
+} ArceePacket;
+
+volatile ArceePacket latestPkt;
+volatile bool newData   = false;
+volatile bool connected = false;
+
+bool espnowMode = true;
+
+unsigned long lastPacketTime  = 0;
+unsigned long lastStatusBlink = 0;
+unsigned long lastPoliceTick  = 0;
+unsigned long modeBtnLast     = 0;
+bool statusLedState = false;
+int  policeStep     = 0;
+
+#define MODE_DEBOUNCE  500
+#define SIGNAL_TIMEOUT 500
+
+// ─── MOTORS ──────────────────────────────────────────────────
+void setMotors(int l, int r) {
+  l = constrain(l, -255, 255);
+  r = constrain(r, -255, 255);
+  ledcWrite(0, l >= 0 ? l  : 0);
+  ledcWrite(1, l <  0 ? -l : 0);
+  ledcWrite(2, r >= 0 ? r  : 0);
+  ledcWrite(3, r <  0 ? -r : 0);
+}
+
+void stopMotors() { setMotors(0, 0); }
+
+// ─── ESP-NOW CALLBACK ────────────────────────────────────────
+void onDataRecv(const esp_now_recv_info_t* info,
+                const uint8_t* data, int len) {
+  if (len == sizeof(ArceePacket)) {
+    memcpy((void*)&latestPkt, data, sizeof(ArceePacket));
+    newData        = true;
+    connected      = true;
+    lastPacketTime = millis();
+  }
+}
+
+// ─── APPLY PACKET ────────────────────────────────────────────
+void applyPacket() {
+  int l = map(latestPkt.leftMotor,  -100, 100, -255, 255);
+  int r = map(latestPkt.rightMotor, -100, 100, -255, 255);
+  setMotors(l, r);
+
+  if (!latestPkt.policeMode) {
+    digitalWrite(HEADLIGHTS, latestPkt.headlights ? HIGH : LOW);
+    digitalWrite(TAILLIGHTS, latestPkt.taillights ? HIGH : LOW);
+  }
+
+  boxServo.write(latestPkt.boxOpen ? BOX_OPEN : BOX_CLOSED);
+}
+
+// ─── POLICE LED ──────────────────────────────────────────────
+void updatePolice() {
+  unsigned long now = millis();
+  if (now - lastPoliceTick < 110) return;
+  lastPoliceTick = now;
+
+  if (policeStep < 6) {
+    digitalWrite(HEADLIGHTS, (policeStep % 2 == 0) ? HIGH : LOW);
+    digitalWrite(TAILLIGHTS, LOW);
+  } else {
+    digitalWrite(HEADLIGHTS, LOW);
+    digitalWrite(TAILLIGHTS, (policeStep % 2 == 0) ? HIGH : LOW);
+  }
+  policeStep++;
+  if (policeStep >= 12) policeStep = 0;
+}
+
+// ─── STATUS LED ──────────────────────────────────────────────
+void updateStatusLED() {
+  unsigned long now = millis();
+  if (espnowMode) {
+    digitalWrite(LED_WIFI, LOW);
+    if (connected) {
+      digitalWrite(LED_ESPNOW, HIGH);
+    } else {
+      if (now - lastStatusBlink > 400) {
+        lastStatusBlink = now;
+        statusLedState  = !statusLedState;
+        digitalWrite(LED_ESPNOW, statusLedState);
+      }
+    }
+  } else {
+    digitalWrite(LED_ESPNOW, LOW);
+    digitalWrite(LED_WIFI, HIGH);
+  }
+}
+
+// ─── SIGNAL WATCHDOG ─────────────────────────────────────────
+void checkSignalLoss() {
+  if (!espnowMode) return;
+  if (connected && millis() - lastPacketTime > SIGNAL_TIMEOUT) {
+    connected = false;
+    stopMotors();
+    if (!latestPkt.policeMode) {
+      digitalWrite(HEADLIGHTS, LOW);
+      digitalWrite(TAILLIGHTS, LOW);
+    }
+  }
+}
+
+// ─── WEBSERVER UI ────────────────────────────────────────────
+bool wsHeadOn=false, wsTailOn=false, wsPoliceOn=false, wsBoxOpen=false;
+
+const char* webUI = R"rawliteral(
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <title>Arcee</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;
+      -webkit-tap-highlight-color:transparent;
+      -webkit-touch-callout:none;
+      user-select:none;-webkit-user-select:none;
+      touch-action:none;}
+    body{background:#f4f4f4;font-family:system-ui,sans-serif;color:#111;}
+    header{background:#fff;border-bottom:1px solid #e0e0e0;
+      padding:14px 20px;display:flex;justify-content:space-between;align-items:center;}
+    h1{font-size:15px;font-weight:600;letter-spacing:2px;}
+    .dot{width:7px;height:7px;border-radius:50%;background:#4caf50;display:inline-block;margin-right:5px;}
+    #status{font-size:12px;color:#888;}
+    .panel{background:#fff;margin:10px;border-radius:14px;
+      padding:16px;border:1px solid #ebebeb;}
+    .lbl{font-size:10px;letter-spacing:1.5px;color:#bbb;margin-bottom:12px;}
+    .dpad{display:grid;grid-template-columns:64px 64px 64px;
+      grid-template-rows:64px 64px 64px;gap:6px;margin:0 auto;width:fit-content;}
+    .d{background:#fafafa;border:1px solid #e8e8e8;border-radius:12px;
+      display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer;}
+    .d:active{background:#111;color:#fff;border-color:#111;}
+    .empty{background:transparent !important;border:none !important;pointer-events:none;}
+    .spd-wrap{text-align:center;margin-top:14px;}
+    .spd-num{font-size:28px;font-weight:700;}
+    .spd-lbl{font-size:10px;color:#bbb;letter-spacing:1px;margin-bottom:6px;}
+    input[type=range]{width:100%;accent-color:#111;margin-top:8px;}
+    .joy-zone{height:140px;background:#fafafa;border:1px solid #ebebeb;
+      border-radius:12px;position:relative;overflow:hidden;}
+    #thumb{width:44px;height:44px;border-radius:50%;background:#111;
+      position:absolute;pointer-events:none;display:none;
+      transform:translate(-50%,-50%);}
+    .joy-hint{position:absolute;top:50%;left:50%;
+      transform:translate(-50%,-50%);font-size:11px;
+      color:#ccc;letter-spacing:1px;pointer-events:none;}
+    .btn-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+    .sys{padding:14px 8px;border-radius:10px;border:1px solid #e8e8e8;
+      background:#fafafa;font-size:12px;font-weight:500;
+      color:#555;cursor:pointer;text-align:center;letter-spacing:0.5px;}
+    .sys:active{background:#f0f0f0;}
+    .sys.on{background:#111;color:#fff;border-color:#111;}
+  </style>
+</head>
+<body oncontextmenu="return false;">
+<header>
+  <h1>ARCEE</h1>
+  <div id="status"><span class="dot"></span>WIFI MODE</div>
+</header>
+
+<div class="panel">
+  <div class="lbl">DRIVE</div>
+  <div class="dpad">
+    <div class="empty"></div>
+    <div class="d" id="dF">&#9650;</div>
+    <div class="empty"></div>
+    <div class="d" id="dL">&#9664;</div>
+    <div class="d empty" style="border:1px solid #f0f0f0 !important;border-radius:12px !important;"></div>
+    <div class="d" id="dR">&#9654;</div>
+    <div class="empty"></div>
+    <div class="d" id="dB">&#9660;</div>
+    <div class="empty"></div>
+  </div>
+  <div class="spd-wrap">
+    <div class="spd-num" id="spd-val">60%</div>
+    <div class="spd-lbl">SPEED</div>
+    <input type="range" id="slider" min="20" max="100" step="20" value="60"
+      oninput="document.getElementById('spd-val').innerText=this.value+'%'">
+  </div>
+</div>
+
+<div class="panel">
+  <div class="lbl">JOYSTICK</div>
+  <div class="joy-zone" id="joy">
+    <div class="joy-hint" id="hint">TOUCH TO DRIVE</div>
+    <div id="thumb"></div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="lbl">SYSTEMS</div>
+  <div class="btn-grid">
+    <div class="sys" id="bHead" onclick="tog('head','bHead')">HEADLIGHTS</div>
+    <div class="sys" id="bTail" onclick="tog('tail','bTail')">TAILLIGHTS</div>
+    <div class="sys" id="bPol"  onclick="tog('police','bPol')">POLICE LEDs</div>
+    <div class="sys" id="bBox"  onclick="tog('box','bBox')">PAYLOAD BOX</div>
+  </div>
+</div>
+
+<script>
+  function f(u){fetch(u).catch(function(){});}
+  function tog(cmd,id){
+    document.getElementById(id).classList.toggle('on');
+    f('/toggle?cmd='+cmd);
+  }
+  var dmap={dF:'fwd',dB:'rev',dL:'left',dR:'right'};
+  Object.keys(dmap).forEach(function(id){
+    var el=document.getElementById(id);
+    el.addEventListener('touchstart',function(e){
+      e.preventDefault();
+      var s=Math.floor(parseInt(document.getElementById('slider').value)/100*255);
+      f('/drive?cmd='+dmap[id]+'&spd='+s);
+    });
+    el.addEventListener('touchend',function(e){e.preventDefault();f('/stop');});
+    el.addEventListener('touchcancel',function(e){e.preventDefault();f('/stop');});
+  });
+  var joy=document.getElementById('joy');
+  var thumb=document.getElementById('thumb');
+  var hint=document.getElementById('hint');
+  var jActive=false,sX=0,sY=0,maxR=58;
+  joy.addEventListener('touchstart',function(e){
+    e.preventDefault();jActive=true;
+    var r=joy.getBoundingClientRect();
+    sX=e.touches[0].clientX-r.left;
+    sY=e.touches[0].clientY-r.top;
+    thumb.style.left=sX+'px';
+    thumb.style.top=sY+'px';
+    thumb.style.display='block';
+    hint.style.display='none';
+  });
+  joy.addEventListener('touchmove',function(e){
+    if(!jActive)return;e.preventDefault();
+    var r=joy.getBoundingClientRect();
+    var cx=e.touches[0].clientX-r.left;
+    var cy=e.touches[0].clientY-r.top;
+    var dx=cx-sX,dy=cy-sY;
+    var dist=Math.sqrt(dx*dx+dy*dy);
+    if(dist>maxR){dx=dx/dist*maxR;dy=dy/dist*maxR;}
+    thumb.style.left=(sX+dx)+'px';
+    thumb.style.top=(sY+dy)+'px';
+    var jx=Math.round(dx/maxR*255);
+    var jy=Math.round(-dy/maxR*255);
+    var l=Math.max(-255,Math.min(255,jy-jx));
+    var rv=Math.max(-255,Math.min(255,jy+jx));
+    f('/joy?l='+l+'&r='+rv);
+  });
+  function jStop(e){
+    if(!jActive)return;
+    e.preventDefault();jActive=false;
+    thumb.style.display='none';
+    hint.style.display='block';
+    f('/stop');
+  }
+  joy.addEventListener('touchend',jStop);
+  joy.addEventListener('touchcancel',jStop);
+</script>
+</body>
+</html>
+)rawliteral";
+
+void wsHandleRoot()  { webServer.send(200, "text/html", webUI); }
+void wsHandleStop()  { stopMotors(); webServer.send(200, "text/plain", "OK"); }
+
+void wsHandleDrive() {
+  String cmd = webServer.arg("cmd");
+  int    spd = webServer.arg("spd").toInt();
+  if      (cmd == "fwd")   setMotors( spd,  spd);
+  else if (cmd == "rev")   setMotors(-spd, -spd);
+  else if (cmd == "left")  setMotors(-spd,  spd);
+  else if (cmd == "right") setMotors( spd, -spd);
+  webServer.send(200, "text/plain", "OK");
+}
+
+void wsHandleJoy() {
+  int l = webServer.arg("l").toInt();
+  int r = webServer.arg("r").toInt();
+  setMotors(l, r);
+  webServer.send(200, "text/plain", "OK");
+}
+
+void wsHandleToggle() {
+  String cmd = webServer.arg("cmd");
+  if (cmd == "head")   { wsHeadOn   = !wsHeadOn;   digitalWrite(HEADLIGHTS, wsHeadOn);  }
+  if (cmd == "tail")   { wsTailOn   = !wsTailOn;   digitalWrite(TAILLIGHTS, wsTailOn);  }
+  if (cmd == "police") { wsPoliceOn = !wsPoliceOn;  }
+  if (cmd == "box")    { wsBoxOpen  = !wsBoxOpen;   boxServo.write(wsBoxOpen ? BOX_OPEN : BOX_CLOSED); }
+  webServer.send(200, "text/plain", "OK");
+}
+
+// ─── MODE SWITCH FUNCTIONS ───────────────────────────────────
+void switchToWebServer() {
+  espnowMode = false;
+  stopMotors();
+  esp_now_deinit();
+  delay(100);
+  WiFi.mode(WIFI_AP);
+  WiFi.softAP(AP_SSID, AP_PASS);
+  webServer.on("/",       wsHandleRoot);
+  webServer.on("/drive",  wsHandleDrive);
+  webServer.on("/joy",    wsHandleJoy);
+  webServer.on("/stop",   wsHandleStop);
+  webServer.on("/toggle", wsHandleToggle);
+  webServer.begin();
+}
+
+void switchToESPNow() {
+  espnowMode = false;
+  webServer.stop();
+  delay(100);
+  WiFi.softAPdisconnect(true);
+  WiFi.mode(WIFI_STA);
+  delay(100);
+  if (esp_now_init() == ESP_OK) {
+    esp_now_register_recv_cb(onDataRecv);
+  }
+  espnowMode = true;
+  connected  = false;
+  stopMotors();
+}
+
+// ─── SETUP ───────────────────────────────────────────────────
+void setup() {
+  Serial.begin(115200);
+  delay(1000);
+  Serial.println("ARCEE Robot booting...");
+
+  pinMode(HEADLIGHTS, OUTPUT); digitalWrite(HEADLIGHTS, LOW);
+  pinMode(TAILLIGHTS, OUTPUT); digitalWrite(TAILLIGHTS, LOW);
+  pinMode(LED_ESPNOW, OUTPUT); digitalWrite(LED_ESPNOW, LOW);
+  pinMode(LED_WIFI,   OUTPUT); digitalWrite(LED_WIFI,   LOW);
+  pinMode(MODE_BTN, INPUT_PULLUP);
+
+  // startup blink
+  for (int i = 0; i < 3; i++) {
+    digitalWrite(LED_ESPNOW, HIGH);
+    delay(150);
+    digitalWrite(LED_ESPNOW, LOW);
+    delay(150);
+  }
+  Serial.println("LEDs OK");
+
+  // Servo
+  ESP32PWM::allocateTimer(0);
+  ESP32PWM::allocateTimer(1);
+  ESP32PWM::allocateTimer(2);
+  ESP32PWM::allocateTimer(3);
+  boxServo.setPeriodHertz(50);
+  boxServo.attach(SERVO_PIN, 500, 2400);
+  boxServo.write(BOX_CLOSED);
+  Serial.println("Servo OK");
+
+  // Motors — ledcSetup + ledcAttachPin for broad core compatibility
+  ledcSetup(0, 2000, 8); ledcAttachPin(L_FWD, 0);
+  ledcSetup(1, 2000, 8); ledcAttachPin(L_REV, 1);
+  ledcSetup(2, 2000, 8); ledcAttachPin(R_FWD, 2);
+  ledcSetup(3, 2000, 8); ledcAttachPin(R_REV, 3);
+  stopMotors();
+  Serial.println("Motors OK");
+
+  // ESP-NOW
+  WiFi.mode(WIFI_STA);
+  if (esp_now_init() != ESP_OK) {
+    Serial.println("ESP-NOW FAILED — rapid blink");
+    while (true) {
+      digitalWrite(LED_ESPNOW, HIGH); delay(80);
+      digitalWrite(LED_ESPNOW, LOW);  delay(80);
+    }
+  }
+  esp_now_register_recv_cb(onDataRecv);
+  Serial.println("ESP-NOW OK");
+  Serial.println("Waiting for remote...");
+}
+
+// ─── LOOP ────────────────────────────────────────────────────
+void loop() {
+
+  // mode button
+  if (digitalRead(MODE_BTN) == LOW &&
+      millis() - modeBtnLast > MODE_DEBOUNCE) {
+    modeBtnLast = millis();
+    if (espnowMode) switchToWebServer();
+    else            switchToESPNow();
+  }
+
+  updateStatusLED();
+
+  if (espnowMode) {
+    checkSignalLoss();
+    if (newData) {
+      newData = false;
+      applyPacket();
+      if (!latestPkt.policeMode) policeStep = 0;
+    }
+    if (latestPkt.policeMode) updatePolice();
+  }
+  else {
+    webServer.handleClient();
+    if (wsPoliceOn) updatePolice();
+    else            policeStep = 0;
+  }
+}
+
+i said left side joystick will trigger joystick mode..and righth side with trigger button.. ( or vice versa.. ) this is the output when i press just one joystick's button continuously ? why the hell is it switching between all modes ? Joystick Mode: 1
+
+
+```
+Button Mode: 2
+
+```
+
+
+```
+Joystick Mode: 2
+
+```
+
+
+```
+Joystick Mode: 3
+
+```
+
+
+```
+Button Mode: 1
+
+```
+
+
+```
+Joystick Mode: 1
+
+```
+
+
+```
+Button Mode: 2
+
+```
+
+
+```
+Joystick Mode: 2
+
+```
+
+
+```
+Joystick Mode: 3
+
+```
+
+
+```
+Joystick Mode: 1
+
+```
+
+
+```
+Button Mode: 1
+
+```
+
+
+```
+Joystick Mode: 2
+
+```
+
+
+```
+Joystick Mode: 3
+
+```
+
+
+```
+Button Mode: 2
+
+```
+
+
+```
+Joystick Mode: 1
+
+```
+
+
+```
+Button Mode: 1
+
+```
+
+
+```
+Joystick Mode: 2
+
+```
+
+
+```
+Joystick Mode: 3
+
+```
+
+
+```
+Button Mode: 2
+
+```
+
+
+```
+Joystick Mode: 1
+
+```
+
+
+```
+Button Mode: 1
+
+```
+
+
+```
+Joystick Mode: 2
+
+```
+
+
+```
+Joystick Mode: 3
+
+```
+
+
+```
+Joystick Mode: 1
+
+```
+
+
+```
+Button Mode: 2
+```
+
+last prompt>> your limit was over... the code you gave had error... so copied your code..went to gemini.. rewrote it.... it worked but it is having issues....like the other buttons work... like all buttons work... but there is issue with joysticks... the joysticks switches aren't working...also only left side joystick is working.... can we do one thing.... we give both joystick swtich just one function? to toggle open/ close the pin 23 servo payload?... and those two unassigned swtiches in matrix.... give one switch the function to switch the joystick modes and one to switch the button modes... and yeah make sure you blink led respective times for the modes..., also during plus and minus speed button press.. no leds' were lighting up..like how woudl i know if not serial monitor connected
